@@ -1,20 +1,42 @@
-# Tile Adhesive Cost & Unit Economics Analysis
+# A Techno-Economic Feasibility and Go-to-Market Margin Model for Cement-Based Tile Adhesives in India
 
-An independent business analytics project examining the cost structure, landed cost, supplier pricing and channel economics of a 20 kg cement-based tile adhesive bag.
+## 1. Project Overview
 
-## Project objective
+This project examines the techno-economic feasibility and go-to-market economics of cement-based tile adhesives in India.
 
-Build a transparent model that answers:
+The objective is to understand how raw material procurement, manufacturing expenses, supplier pricing, transportation and distribution decisions influence the final cost and profitability of a 20 kg tile adhesive bag.
 
-- What are the material and operating cost components of one 20 kg bag?
-- How do supplier prices affect manufacturing cost?
-- How does inbound and outbound freight change landed cost?
-- Which cost inputs create the largest sensitivity?
-- Under stated assumptions, how does dealer distribution compare with direct selling?
+The project starts with an Excel-based cost model and aims to develop into a Python-powered business decision-support application using Streamlit.
 
-## Current deliverable
+## 2. Business Problem
 
-The current working deliverable is an Excel cost model with nine worksheets:
+Manufacturing businesses need to understand more than the purchase price of raw materials.
+
+They need to evaluate:
+- Which suppliers offer competitive and technically suitable materials?
+- What is the actual estimated cost of manufacturing one bag?
+- How do transportation and logistics affect landed cost?
+- How sensitive is profitability to raw material price changes?
+- How should the product be priced?
+- Is dealer distribution more economical than direct selling?
+
+This project aims to bring these factors into one structured decision-making framework.
+
+## 3. Project Objectives
+
+1. Analyse raw material procurement costs.
+2. Evaluate supplier prices and available specifications.
+3. Estimate manufacturing cost per 20 kg bag.
+4. Calculate landed cost across different logistics scenarios.
+5. Analyse contribution margins and break-even points.
+6. Compare dealer-led and direct distribution economics.
+7. Perform sensitivity and scenario analysis.
+8. Identify potential procurement and cost optimisation opportunities.
+9. Develop a Python-based application to automate calculations and present business insights.
+
+## 4. Current Deliverable: Excel Cost Model
+
+The existing Excel model contains nine worksheets:
 
 1. Read Me
 2. Input Prices
@@ -26,39 +48,123 @@ The current working deliverable is an Excel cost model with nine worksheets:
 8. Margin vs Dealer
 9. Formula Guide
 
-The workbook includes supplier listing references, unit conversions, low/base/high cost cases, indicative formulation options, three delivery lanes, sensitivity analysis and a dealer-versus-direct comparison.
+The workbook includes:
+- Supplier listing references and price conversions.
+- Low, base and high cost scenarios.
+- Indicative formulation options.
+- Manufacturing cost calculations.
+- Three illustrative delivery lanes.
+- Cost sensitivity analysis.
+- Dealer versus direct channel comparison.
 
-## Important status and limitations
+## 5. Planned Technology Development
 
-This is an independent project. It does not use Tejas's confidential or internal data, and it is not an official Tejas tool or an endorsed project.
+The next phase is to transform the existing Excel model into an interactive Python application.
 
-Some supplier prices are public online listing prices, not negotiated or confirmed quotations. Online listing prices may have incomplete tax, MOQ, freight, grade or payment-term information. Some inputs and operating costs remain assumptions. The recipe options are indicative research inputs, not a manufacturer's validated formulation and not Tejas's recipe.
+### Technology Stack
 
-The workbook's formula checks indicate whether rows and model inputs are populated. They do not prove that a supplier, price, material grade or formulation is technically suitable or commercially verified.
+- Python: Calculation engine and data processing.
+- Streamlit: Interactive application interface.
+- Pandas: Supplier data management and analysis.
+- Excel/CSV: Input and data import.
+- Visualisation libraries: Cost, margin and sensitivity charts.
 
-Treat all outputs as exploratory estimates until the relevant supplier quotes, specifications, freight rates, production costs and channel terms are validated.
+### Planned Application Features
 
-## Current technology
+**A. Supplier Intelligence**
+- Structured supplier database.
+- Raw material price comparison.
+- Supplier specifications and location.
+- Price and quotation validation.
+- CSV/Excel import.
+- Automated data collection where permitted.
 
-- Microsoft Excel for the existing cost model.
-- Python and Streamlit are planned for the next development phase. The application has not yet been built.
+**B. Cost Modelling**
+- Raw material cost per bag.
+- Manufacturing cost breakdown.
+- Packaging and operating expenses.
+- Inbound freight.
+- Landed cost calculations.
 
-## Repository structure
+**C. Scenario Analysis**
+- Raw material price changes.
+- Transportation cost changes.
+- Different production assumptions.
+- Low, base and high scenarios.
+- Profitability sensitivity.
 
-- `workbook/`: current Excel model.
-- `docs/project_scope.md`: problem, scope and analytical approach.
-- `docs/current_progress.md`: completed work and validation gaps.
-- `docs/next_steps.md`: planned Python/Streamlit development.
-- `data/supplier_validation_template.csv`: blank template for recording verified supplier quote details.
+**D. Go-to-Market Economics**
+- Pricing analysis.
+- Dealer margin calculations.
+- Direct distribution economics.
+- Break-even analysis.
+- Channel comparison.
 
-## How to review the workbook
+**E. Interactive Dashboard**
+- Supplier comparison.
+- Cost breakdown.
+- Landed cost analysis.
+- Margin analysis.
+- Scenario visualisation.
+- Business decision summaries.
 
-Open `workbook/Tejas_Tile_Adhesive_Cost_Model_v6.3.xlsx` and start with the `1_Read_Me` worksheet. Read the assumptions and status notes before interpreting any calculated output.
+## 6. Data Sources and Validation
 
-## Planned next phase
+The project uses publicly available supplier listings and explicitly identified assumptions for exploratory analysis.
 
-Develop a Python-based decision-support application with a Streamlit interface. The intended workflow is to maintain a structured supplier-price register, calculate cost and landed-cost scenarios, compare supplier options, and display sensitivity and channel economics. Automated collection from third-party marketplaces will only be implemented if permitted by the relevant platform terms and access rules. A manual CSV/Excel import route will remain available.
+Important data classifications:
 
-## Disclaimer
+- Public listing: Price or product information visible online.
+- Verified quote: Price confirmed directly by a supplier with supporting details.
+- Estimate: Value derived from available evidence.
+- Assumption: Placeholder used for scenario analysis.
 
-This project is for learning and portfolio demonstration. It is not investment, engineering, product certification or procurement advice. No product formulation should be manufactured or sold based only on this model. Technical formulation requires qualified validation and testing.
+Public listing prices are not treated as confirmed supplier quotations.
+
+Supplier grade, MOQ, payment terms, taxes, freight and technical suitability require further validation.
+
+## 7. Current Progress
+
+Completed:
+- Initial Excel cost model.
+- Supplier input register.
+- Cost-per-bag calculation framework.
+- Indicative formulation scenarios.
+- Landed cost scenarios.
+- Sensitivity analysis.
+- Dealer versus direct comparison.
+- Initial project documentation.
+
+In progress / planned:
+- Supplier data verification.
+- Python calculation engine.
+- Streamlit application.
+- Automated supplier data collection, subject to permitted access.
+- Application testing and validation.
+- Final business recommendations.
+
+## 8. Important Limitations
+
+This is an independent analytical project. It does not use Tejas's confidential or internal business data and is not an official Tejas tool or endorsed project.
+
+Some supplier prices are public online listing prices rather than negotiated quotations. Some manufacturing, logistics and channel inputs remain assumptions.
+
+The indicative formulation options are not technically validated product recipes.
+
+The model's calculations are exploratory estimates until supplier quotations, material specifications, production costs, freight rates and channel terms are independently verified.
+
+No product should be manufactured or sold based only on this model.
+
+## 9. Expected Final Outcome
+
+The intended final outcome is an interactive Python-based procurement and business decision-support application.
+
+The application will help users compare suppliers, estimate manufacturing and landed costs, test pricing scenarios and evaluate distribution economics through a single interface.
+
+The goal is to connect procurement research, cost modelling, financial analysis and go-to-market decision-making in one practical tool.
+
+## 10. Disclaimer
+
+This project is developed for independent learning, analytical research and portfolio demonstration.
+
+It does not represent actual company financials, confirmed supplier agreements or certified product formulations. All assumptions and unverified inputs should be interpreted accordingly.
