@@ -1,0 +1,1 @@
+record_id,material,supplier_name,city,product_grade_spec,quoted_price_inr,quoted_unit,pack_size_kg,price_inr_per_kg,moq,gst_tax_basis,freight_basis,payment_terms,lead_time_days,source_url,date_collected,data_type_public_listing_or_verified_quote,verification_status,evidence_file_or_note,include_in_model,comments
