@@ -1,0 +1,1 @@
+"""Hierarchy prototype source package."""
