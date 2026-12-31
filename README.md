@@ -1,170 +1,66 @@
-# A Techno-Economic Feasibility and Go-to-Market Margin Model for Cement-Based Tile Adhesives in India
+# Tile Adhesive Intelligence System
 
-## 1. Project Overview
+An industrial decision-support application for cement-based tile adhesive manufacturing economics, recipe analysis, supplier intelligence, quotation intake, procurement scenarios and financial sensitivity analysis.
 
-This project examines the techno-economic feasibility and go-to-market economics of cement-based tile adhesives in India.
+## What the application covers
 
-The objective is to understand how raw material procurement, manufacturing expenses, supplier pricing, transportation and distribution decisions influence the final cost and profitability of a 20 kg tile adhesive bag.
+- Manufacturing cost and landed-cost modelling per 20 kg bag
+- Recipe and product hierarchy analysis
+- Supplier listing comparison and scorecards
+- PDF quotation intake with human review
+- Procurement and transportation scenarios
+- Financial forecasting and Monte Carlo cost simulation
+- Dark industrial interface with consistent Plotly visualisations
 
-The project starts with an Excel-based cost model and aims to develop into a Python-powered business decision-support application using Streamlit.
+## Technology
 
-## 2. Business Problem
+Python, Streamlit, pandas, Plotly, SQLite, Excel/OpenPyXL, SciPy and pytest.
 
-Manufacturing businesses need to understand more than the purchase price of raw materials.
+## Run locally
 
-They need to evaluate:
-- Which suppliers offer competitive and technically suitable materials?
-- What is the actual estimated cost of manufacturing one bag?
-- How do transportation and logistics affect landed cost?
-- How sensitive is profitability to raw material price changes?
-- How should the product be priced?
-- Is dealer distribution more economical than direct selling?
+Python 3.10 or later is recommended.
 
-This project aims to bring these factors into one structured decision-making framework.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m streamlit run app_dashboard.py
+```
 
-## 3. Project Objectives
+Open `http://localhost:8501`.
 
-1. Analyse raw material procurement costs.
-2. Evaluate supplier prices and available specifications.
-3. Estimate manufacturing cost per 20 kg bag.
-4. Calculate landed cost across different logistics scenarios.
-5. Analyse contribution margins and break-even points.
-6. Compare dealer-led and direct distribution economics.
-7. Perform sensitivity and scenario analysis.
-8. Identify potential procurement and cost optimisation opportunities.
-9. Develop a Python-based application to automate calculations and present business insights.
+## Deploy a public demo
 
-## 4. Current Deliverable: Excel Cost Model
+1. Create a public GitHub repository and push this project.
+2. Sign in to Streamlit Community Cloud.
+3. Select **Create app**, choose this repository, branch `main`, and `app_dashboard.py` as the entry point.
+4. Deploy. No secrets or external API keys are required for the current application.
 
-The existing Excel model contains nine worksheets:
+The app expects the included files `data/source_workbook.xlsx` and `data/supplier_intelligence_snapshot_READ_ONLY.db`. Streamlit Community Cloud receives these files through the public repository.
 
-1. Read Me
-2. Input Prices
-3. Dealer Survey
-4. Assumptions
-5. Recipe
-6. Cost Per Bag
-7. Sensitivity
-8. Margin vs Dealer
-9. Formula Guide
+## Data provenance and limitations
 
-The workbook includes:
-- Supplier listing references and price conversions.
-- Low, base and high cost scenarios.
-- Indicative formulation options.
-- Manufacturing cost calculations.
-- Three illustrative delivery lanes.
-- Cost sensitivity analysis.
-- Dealer versus direct channel comparison.
+The workbook uses public-source price references and stated assumptions. It is not Tejas internal data. The SQLite snapshot contains 23 public-listing records across five material categories. Five listings were page-rechecked and 18 remain unverified. No record is represented as a supplier-confirmed quotation.
 
-## 5. Planned Technology Development
+The application does not claim that public listing prices are current supplier offers. Verify all commercial details directly before procurement. Missing freight, tax, MOQ, stock, lead-time and quality information remains missing. Indicative formulations are not manufacturer-approved production recipes. Contribution is not net profit.
 
-The next phase is to transform the existing Excel model into an interactive Python application.
+See `data/README.md` for the data inventory and handling rules.
 
-### Technology Stack
+## Tests
 
-- Python: Calculation engine and data processing.
-- Streamlit: Interactive application interface.
-- Pandas: Supplier data management and analysis.
-- Excel/CSV: Input and data import.
-- Visualisation libraries: Cost, margin and sensitivity charts.
+```powershell
+python -m pytest -q
+```
 
-### Planned Application Features
+The complete test suite includes workbook-dependent checks and should pass with the included data files. GitHub Actions runs the same suite on pushes and pull requests.
 
-**A. Supplier Intelligence**
-- Structured supplier database.
-- Raw material price comparison.
-- Supplier specifications and location.
-- Price and quotation validation.
-- CSV/Excel import.
-- Automated data collection where permitted.
+## Security and data handling
 
-**B. Cost Modelling**
-- Raw material cost per bag.
-- Manufacturing cost breakdown.
-- Packaging and operating expenses.
-- Inbound freight.
-- Landed cost calculations.
+The source workbook and supplier snapshot are read-only. User-created recipes, scorecards and quotation drafts are stored in separate local SQLite files. Those files, `.env` files, Streamlit secrets, PDFs and other private data are ignored by Git.
 
-**C. Scenario Analysis**
-- Raw material price changes.
-- Transportation cost changes.
-- Different production assumptions.
-- Low, base and high scenarios.
-- Profitability sensitivity.
+Do not commit private supplier contacts, confidential quotations, credentials, customer data or company-internal assumptions.
 
-**D. Go-to-Market Economics**
-- Pricing analysis.
-- Dealer margin calculations.
-- Direct distribution economics.
-- Break-even analysis.
-- Channel comparison.
+## Project status
 
-**E. Interactive Dashboard**
-- Supplier comparison.
-- Cost breakdown.
-- Landed cost analysis.
-- Margin analysis.
-- Scenario visualisation.
-- Business decision summaries.
-
-## 6. Data Sources and Validation
-
-The project uses publicly available supplier listings and explicitly identified assumptions for exploratory analysis.
-
-Important data classifications:
-
-- Public listing: Price or product information visible online.
-- Verified quote: Price confirmed directly by a supplier with supporting details.
-- Estimate: Value derived from available evidence.
-- Assumption: Placeholder used for scenario analysis.
-
-Public listing prices are not treated as confirmed supplier quotations.
-
-Supplier grade, MOQ, payment terms, taxes, freight and technical suitability require further validation.
-
-## 7. Current Progress
-
-Completed:
-- Initial Excel cost model.
-- Supplier input register.
-- Cost-per-bag calculation framework.
-- Indicative formulation scenarios.
-- Landed cost scenarios.
-- Sensitivity analysis.
-- Dealer versus direct comparison.
-- Initial project documentation.
-
-In progress / planned:
-- Supplier data verification.
-- Python calculation engine.
-- Streamlit application.
-- Automated supplier data collection, subject to permitted access.
-- Application testing and validation.
-- Final business recommendations.
-
-## 8. Important Limitations
-
-This is an independent analytical project. It does not use Tejas's confidential or internal business data and is not an official Tejas tool or endorsed project.
-
-Some supplier prices are public online listing prices rather than negotiated quotations. Some manufacturing, logistics and channel inputs remain assumptions.
-
-The indicative formulation options are not technically validated product recipes.
-
-The model's calculations are exploratory estimates until supplier quotations, material specifications, production costs, freight rates and channel terms are independently verified.
-
-No product should be manufactured or sold based only on this model.
-
-## 9. Expected Final Outcome
-
-The intended final outcome is an interactive Python-based procurement and business decision-support application.
-
-The application will help users compare suppliers, estimate manufacturing and landed costs, test pricing scenarios and evaluate distribution economics through a single interface.
-
-The goal is to connect procurement research, cost modelling, financial analysis and go-to-market decision-making in one practical tool.
-
-## 10. Disclaimer
-
-This project is developed for independent learning, analytical research and portfolio demonstration.
-
-It does not represent actual company financials, confirmed supplier agreements or certified product formulations. All assumptions and unverified inputs should be interpreted accordingly.
+The repository contains the application source, tests and reviewed demo data. A successful CI run verifies automated tests, not live browser rendering. Deployment should be considered complete only after the hosted app loads and the main pages are checked.
